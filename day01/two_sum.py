@@ -1,6 +1,7 @@
-class Solution(object):
-    def twoSum(self, nums, target):
-        for i in range(0,len(nums)-1):
-            for j in range(i+1,len(nums)):
-                if(nums[i]+nums[j])==target:
-                    return i,j
+class Solution:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        n=len(nums)
+        for i in nums:
+            for j in range(1,n+1):
+                if i+nums[j]==target:
+                    return [i,j]
