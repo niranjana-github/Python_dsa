@@ -1,13 +1,12 @@
 class Solution:
     def majorityElement(self, nums: list[int]) -> int:
+        d={}
         n=len(nums)
-        maj=n//2
         for i in nums:
-            c=0
-            for j in nums:
-                if i==j:
-                    c+=1
-            if c>maj:
+            if i not in d:
+                d[i]=1
+            else:
+                d[i]+=1
+        for i in d:
+            if d[i]>(n/2):
                 return i
-soln=Solution()
-print(soln.majorityElement([3,2,3]))
